@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom" data-bs-theme="dark">
+    <div class="container">
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
+            <div class="offcanvas-body justify-content-end">
+                <ul class="navbar-nav flex-grow-1 justify-content-start">
+                    @if(accountService.currentUser()){
+                        <li class="nav-item">
+                            <a routerLink="/" routerLinkActive="active" class="nav-link" href="#">ALX</a>
+                        </li>
+                        <li class="nav-item">
+                            <a routerLink="/members" routerLinkActive="active" class="nav-link" href="#">Users</a>
+                        </li>
+                        <li class="nav-item">
+                            <a routerLink="/lists" routerLinkActive="active" class="nav-link" href="#">Lists</a>
+                        </li>
+                        <li class="nav-item">
+                            <a routerLink="/messages" routerLinkActive="active" class="nav-link" href="#">Messages</a>
+                        </li>
+                    }
+                </ul>
+
+                @if(accountService.currentUser()){
+                <div dropdown class="dropdown justify-content-center">
+                    <a dropdownToggle class="dropdown-toggle text-light text-decoration-none">Welcome {{accountService.currentUser()?.userName | titlecase}}</a>
+                    <div class="dropdown-menu" *dropdownMenu>
+                        <a class="dropdown-item">profile</a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" (click)="logout()">logout</a>
+                    </div>
+                </div>
+                }
+                @else{
+                <form #loginForm="ngForm" (ngSubmit)="login()" class="d-flex" autocomplete="off">
+                    <input name="username" [(ngModel)]="model.username" class="form-control me-2"
+                        placeholder="Username">
+                    <input name="password" [(ngModel)]="model.password" class="form-control me-2" placeholder="Password"
+                        type="password">
+                    <button class="btn btn-outline-sucecess" type="submit">Login</button>
+                </form>
+                }
+            </div>
+        </div>
+    </div>
+</nav>
